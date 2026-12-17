@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My pack | xyz pharmacy</title>
+<script src="./api.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#e9eff6;--surf:#fff;--ink:#14233b;--mute:#4a5b75;--line:#cdd8e6;--pri:#2446c9;--onpri:#fff;--sun:#f4a93b;--foil:#dfe6ee;--foil2:#b9c5d4;--warn:#fff3d6;--warnink:#5c3b00;--shadow:0 10px 30px rgba(20,35,59,.12);
+--head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a2c;--surf:#162741;--ink:#eaf1fb;--mute:#a9b9d0;--line:#2a3f5f;--pri:#8aa6ff;--onpri:#0e1a2c;--foil:#3a4d6b;--foil2:#22334d;--warn:#3a2c0e;--warnink:#ffd98a;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0e1a2c;--surf:#162741;--ink:#eaf1fb;--mute:#a9b9d0;--line:#2a3f5f;--pri:#8aa6ff;--onpri:#0e1a2c;--foil:#3a4d6b;--foil2:#22334d;--warn:#3a2c0e;--warnink:#ffd98a;--shadow:0 10px 30px rgba(0,0,0,.4)}
+html{scroll-behavior:smooth;scroll-padding-top:7.5rem;scroll-padding-top:calc(7.5rem + env(safe-area-inset-top,0px));font-size:112.5%;height:100%}
+html.large{font-size:140%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body);overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:2.75rem;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.1rem}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:999px;padding:.6rem 1.3rem;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.top{display:flex;gap:.7rem;align-items:center;padding:.6rem 0;flex-wrap:wrap}
+.logo{font:700 1.7rem var(--head);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.4rem}
+.logo i{width:1.5rem;height:.8rem;border-radius:99px;background:linear-gradient(90deg,var(--pri) 50%,var(--sun) 50%);display:inline-block;transform:rotate(-30deg)}
+.search{position:relative;flex:1 1 16rem;order:3;min-width:0}
+@media(min-width:900px){.search{order:0}}
+.search input{width:100%;min-height:3rem;border-radius:999px;border:2px solid var(--line);background:var(--surf);padding:0 1.2rem}
+#sug{position:absolute;left:0;right:0;top:3.3rem;background:var(--surf);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:.3rem;z-index:30}
+#sug li{padding:.65rem .9rem;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:1rem}
+#sug li small{color:var(--mute)}
+#sug li[aria-selected=true],#sug li:hover{background:var(--bg)}
+.tools{display:flex;gap:.5rem;margin-left:auto}
+.tools button{border-radius:999px;border:2px solid var(--line);background:var(--surf);padding:.4rem 1rem}
+.tools .packbtn{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:700}
+nav.cats{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem 0 .7rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav.cats button,.side button{border:0;background:transparent;border-radius:999px;padding:.4rem 1rem;white-space:nowrap;font-weight:700;color:var(--mute)}
+nav.cats button[aria-current=true],.side button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav.cats button:hover,.side button:hover{color:var(--ink)}
+.sub{color:var(--mute);margin:0 0 1.4rem;max-width:50ch}
+/* Blister sheet: the signature feature */
+.pocket{--h:210;width:5.6rem;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.35) 55%,rgba(0,0,0,.12));box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),0 3px 0 rgba(255,255,255,.5);transition:transform .25s}
+.pocket svg{width:62%;transform:rotate(-35deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.pocket::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 20deg,#f4f7fb,#aeb9c8,#f4f7fb,#aeb9c8,#f4f7fb);opacity:.0;transform:scale(.4)}
+@keyframes foil{0%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.05) rotate(25deg)}100%{opacity:0;transform:scale(.3) rotate(80deg) translateY(-30px)}}
+@keyframes pill{40%{transform:rotate(-35deg) scale(1.4) translateY(-8px)}100%{transform:rotate(-35deg) scale(1)}}
+.price{font:700 1.2rem var(--head)}
+.state{text-align:center;padding:3rem 1rem;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;background:var(--foil);padding:.8rem;border-radius:20px}
+.mini button{padding:0;border:0;background:none;min-height:0}
+.mini .pocket{width:100%}
+.li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;border-bottom:1px solid var(--line);padding:.5rem 0}
+.q{display:flex;align-items:center;gap:.3rem}.q button{width:2.75rem;border-radius:50%;border:2px solid var(--line);background:none}
+.note{font-size:.9rem;color:var(--mute);border:2px dashed var(--line);border-radius:14px;padding:.7rem 1rem}
+footer{padding:2.5rem 0 3rem;color:var(--mute)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-bottom:1.5rem}
+.trust div{border-left:4px solid var(--sun);padding-left:1rem}
+.crumbs{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1.6rem 0 1.2rem;color:var(--mute)}
+.crumbs a,.crumbs button{background:none;border:0;padding:0;min-height:0;color:var(--pri);text-decoration:underline;font-weight:700}
+a.btn{display:inline-block;text-decoration:none}
+.co{display:grid;gap:2rem;padding-bottom:2rem}
+@media(min-width:850px){.co{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}.sum{position:sticky;top:8rem}}
+.co form{display:grid;gap:1rem}.fld{display:grid;gap:.3rem;font-weight:700}
+.sum{background:var(--surf);border-radius:28px;padding:1.4rem;box-shadow:var(--shadow);display:grid;gap:1rem}
+
+nav.cats a,.side a{display:block;text-decoration:none;line-height:1.7;border-radius:999px;padding:.4rem 1rem;white-space:nowrap;font-weight:700;color:var(--mute)}
+nav.cats a[aria-current=true],.side a[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav.cats a:hover,.side a:hover{color:var(--ink)}
+nav.cats a[aria-current=true]:hover,.side a[aria-current=true]:hover{color:var(--bg)}
+.tools a.packbtn{display:inline-flex;align-items:center;min-height:2.75rem;border-radius:999px;padding:.4rem 1rem;text-decoration:none;font-weight:700;background:var(--pri);color:var(--onpri)}
+
+[hidden]{display:none!important}
+
+</style>
+<script src="cart.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pill" viewBox="0 0 40 20"><rect width="40" height="20" rx="10" style="fill:hsl(var(--h) 70% 45%)"/><path d="M20 0h10a10 10 0 010 20H20z" style="fill:hsl(var(--h) 90% 92%)"/><rect x="4" y="3" width="14" height="3" rx="1.5" fill="#fff" opacity=".5"/></symbol></svg>
+
+<header>
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="index.html"><i></i>xyz</a>
+   <form class="search" action="index.html#shop" role="search">
+    <input name="q" type="search" placeholder="Search medicines or categories" aria-label="Search medicines or categories" autocomplete="off">
+   </form>
+   <div class="tools">
+    <button id="lg" aria-pressed="false">Larger text</button>
+    <button id="th" aria-label="Switch light or dark mode">Light/Dark</button>
+    <a class="packbtn" href="cart.html">My pack (<span id="cnt">0</span>)</a>
+   </div>
+  </div>
+  <nav class="cats" aria-label="Categories"><a href="index.html#shop">All products</a><a href="index.html?cat=USA%20Premium#shop">USA Premium</a><a href="index.html?cat=UK%20Premium#shop">UK Premium</a><a href="index.html?cat=General%20Health#shop">General Health</a><a href="index.html?cat=Pain%20Relief#shop">Pain Relief</a><a href="index.html?cat=Cardiac%20Care#shop">Cardiac Care</a><a href="index.html?cat=Mental%20Health#shop">Mental Health</a><a href="index.html?cat=Sexual%20Wellness#shop">Sexual Wellness</a><a href="index.html?cat=Skincare#shop">Skincare</a><a href="index.html?cat=Steroids#shop">Steroids</a><a href="index.html?cat=Women%E2%80%99s%20Health#shop">Women’s Health</a><a href="index.html?cat=Men%E2%80%99s%20Health#shop">Men’s Health</a></nav>
+ </div>
+</header>
+
+<main>
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>My pack</span></nav>
+  <h1 style="font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1.2rem">My pack</h1>
+
+  <div class="co" id="co">
+   <div id="items">
+    <!-- <div class="mini" id="mini" aria-label="Pack pockets"></div> -->
+    </div>
+   <aside class="sum">
+    <h2>Summary</h2>
+    <div class="price" id="total">Total $0.00</div>
+    <a class="btn" href="checkout.html">Checkout</a>
+    <a class="btn ghost" href="index.html#shop">Keep shopping</a>
+    <p class="note">[Replace: a pharmacist reviews every pack before anything is sent.]</p>
+   </aside>
+  </div>
+
+  <div class="state" id="empty" hidden>
+   <p>Your pack is empty.</p>
+   <a class="btn" href="index.html#shop">Browse products</a>
+  </div>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="trust">
+   <div><b>[Pharmacist review]</b><br>Replace with your real pharmacist review statement.</div>
+   <div><b>[Returns policy]</b><br>Replace with your real returns policy.</div>
+   <div><b>[Licence and contact]</b><br>Replace with your pharmacy licence number and contact details.</div>
+  </div>
+  <small>xyz is a working name. Items shown are samples.</small>
+ </div>
+</footer>
+</body>
+</html>

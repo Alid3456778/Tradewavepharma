@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>xyz pharmacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#e9eff6;--surf:#fff;--ink:#14233b;--mute:#4a5b75;--line:#cdd8e6;--pri:#2446c9;--onpri:#fff;--sun:#f4a93b;--foil:#dfe6ee;--foil2:#b9c5d4;--warn:#fff3d6;--warnink:#5c3b00;--shadow:0 10px 30px rgba(20,35,59,.12);
+--head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a2c;--surf:#162741;--ink:#eaf1fb;--mute:#a9b9d0;--line:#2a3f5f;--pri:#8aa6ff;--onpri:#0e1a2c;--foil:#3a4d6b;--foil2:#22334d;--warn:#3a2c0e;--warnink:#ffd98a;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0e1a2c;--surf:#162741;--ink:#eaf1fb;--mute:#a9b9d0;--line:#2a3f5f;--pri:#8aa6ff;--onpri:#0e1a2c;--foil:#3a4d6b;--foil2:#22334d;--warn:#3a2c0e;--warnink:#ffd98a;--shadow:0 10px 30px rgba(0,0,0,.4)}
+html{scroll-behavior:smooth;scroll-padding-top:7.5rem;scroll-padding-top:calc(7.5rem + env(safe-area-inset-top,0px));font-size:112.5%;height:100%}
+html.large{font-size:140%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body);overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:2.75rem;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.1rem}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:999px;padding:.6rem 1.3rem;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.top{display:flex;gap:.7rem;align-items:center;padding:.6rem 0;flex-wrap:wrap}
+.logo{font:700 1.7rem var(--head);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.4rem}
+.logo i{width:1.5rem;height:.8rem;border-radius:99px;background:linear-gradient(90deg,var(--pri) 50%,var(--sun) 50%);display:inline-block;transform:rotate(-30deg)}
+.search{position:relative;flex:1 1 16rem;order:3;min-width:0}
+@media(min-width:900px){.search{order:0}}
+.search input{width:100%;min-height:3rem;border-radius:999px;border:2px solid var(--line);background:var(--surf);padding:0 1.2rem}
+#sug{position:absolute;left:0;right:0;top:3.3rem;background:var(--surf);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:.3rem;z-index:30}
+#sug li{padding:.65rem .9rem;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:1rem}
+#sug li small{color:var(--mute)}
+#sug li[aria-selected=true],#sug li:hover{background:var(--bg)}
+.tools{display:flex;gap:.5rem;margin-left:auto}
+.tools button{border-radius:999px;border:2px solid var(--line);background:var(--surf);padding:.4rem 1rem}
+.tools .packbtn{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:700}
+nav.cats{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem 0 .7rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav.cats button,.side button{border:0;background:transparent;border-radius:999px;padding:.4rem 1rem;white-space:nowrap;font-weight:700;color:var(--mute)}
+nav.cats button[aria-current=true],.side button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav.cats button:hover,.side button:hover{color:var(--ink)}
+.intro{padding:2.2rem 0 1.2rem}
+.intro h1{font-size:clamp(2.2rem,6.5vw,4.4rem);max-width:15ch}
+.intro p{max-width:40ch;color:var(--mute);font-size:1.15rem}
+.car{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);min-height:17rem;display:grid}
+.slide{grid-area:1/1;padding:2rem clamp(1.2rem,5vw,3.5rem);display:flex;flex-direction:column;justify-content:center;gap:.9rem;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible}
+.slide h2{font-size:clamp(1.8rem,4.5vw,3rem);max-width:18ch}
+.slide p{max-width:42ch;margin:0;font-size:1.1rem}
+.slide .btn{align-self:flex-start;background:currentColor}
+.slide .btn span{color:var(--bgc,#fff);mix-blend-mode:normal}
+.dots{position:absolute;bottom:.7rem;left:0;right:0;display:flex;justify-content:center;gap:.2rem}
+.dots button{width:2.75rem;height:2.75rem;background:none;border:0;display:grid;place-items:center}
+.dots button::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:#fff;opacity:.55;border:2px solid rgba(0,0,0,.35)}
+.dots button[aria-current=true]::before{opacity:1;width:1.6rem;border-radius:99px}
+section{padding:2.5rem 0}
+section>.wrap>h2,.shopt h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:.4rem}
+.sub{color:var(--mute);margin:0 0 1.4rem;max-width:50ch}
+/* Blister sheet: the signature feature */
+.sheet{background:linear-gradient(145deg,var(--foil),var(--foil2));border-radius:32px;padding:clamp(1rem,3vw,2rem);display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr));gap:1rem;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.4);perspective:900px}
+.pk{background:none;border:0;padding:.4rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;font-weight:700;border-radius:20px;min-height:0}
+.pocket{--h:210;width:5.6rem;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.35) 55%,rgba(0,0,0,.12));box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),0 3px 0 rgba(255,255,255,.5);transition:transform .25s}
+.pocket svg{width:62%;transform:rotate(-35deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.pocket::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 20deg,#f4f7fb,#aeb9c8,#f4f7fb,#aeb9c8,#f4f7fb);opacity:.0;transform:scale(.4)}
+.pk:hover .pocket{transform:translateY(-4px) rotateX(10deg)}
+.pk.pop .pocket::after{animation:foil .55s forwards}
+.pk.pop .pocket svg{animation:pill .55s forwards}
+@keyframes foil{0%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.05) rotate(25deg)}100%{opacity:0;transform:scale(.3) rotate(80deg) translateY(-30px)}}
+@keyframes pill{40%{transform:rotate(-35deg) scale(1.4) translateY(-8px)}100%{transform:rotate(-35deg) scale(1)}}
+.pk small{font-weight:400;color:var(--mute)}
+.shop{display:grid;gap:1.5rem}
+@media(min-width:900px){.shop{grid-template-columns:15rem 1fr}.side{display:flex!important}}
+.side{display:none;flex-direction:column;gap:.2rem;position:sticky;top:7.5rem;align-self:start;max-height:calc(100vh - 9rem);overflow:auto}
+.side button{text-align:left;border-radius:14px;width:100%}
+.cb{border-radius:22px;padding:1.4rem 1.6rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background-size:cover;background-position:center}
+.cb h3{font-size:1.4rem}.cb p{margin:.2rem 0 0}
+.rx{background:var(--warn);color:var(--warnink);border-radius:16px;padding:.9rem 1.2rem;margin-bottom:1rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.1rem;content-visibility:auto}
+.pr{background:var(--surf);border-radius:90px 24px 24px 90px;padding:.9rem 1.1rem .9rem .9rem;display:flex;gap:1rem;align-items:center;box-shadow:0 2px 0 var(--line);transition:transform .25s,box-shadow .25s;contain:content}
+.pr:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pr .win{flex:none;width:5rem;height:5rem;border-radius:50%;background:var(--bg);display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 3px 6px rgba(0,0,0,.15);cursor:pointer;border:0;padding:0}
+.win img{width:100%;height:100%;object-fit:cover}.win svg{width:60%;transform:rotate(-35deg)}
+.pr .tx{flex:1;min-width:0}
+.pr h3{font-size:1.1rem;font-family:var(--body);font-weight:700}
+.pr h3 button{all:unset;cursor:pointer}.pr h3 button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.pr small{color:var(--mute);display:block}
+.pr .row{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem;gap:.5rem}
+.price{font:700 1.2rem var(--head)}
+.add{border:2px solid var(--pri);background:transparent;color:var(--pri);border-radius:999px;padding:.2rem .9rem;font-weight:700}
+.add:hover{background:var(--pri);color:var(--onpri)}
+.state{text-align:center;padding:3rem 1rem;color:var(--mute)}
+.shopt{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+footer{padding:2.5rem 0 3rem;color:var(--mute)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-bottom:1.5rem}
+.trust div{border-left:4px solid var(--sun);padding-left:1rem}
+a.btn{display:inline-block;text-decoration:none}
+
+nav.cats a,.side a{display:block;text-decoration:none;line-height:1.7;border-radius:999px;padding:.4rem 1rem;white-space:nowrap;font-weight:700;color:var(--mute)}
+.side a{border-radius:14px}
+nav.cats a[aria-current=true],.side a[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav.cats a:hover,.side a:hover{color:var(--ink)}
+nav.cats a[aria-current=true]:hover,.side a[aria-current=true]:hover{color:var(--bg)}
+.tools a.packbtn{display:inline-flex;align-items:center;min-height:2.75rem;border-radius:999px;padding:.4rem 1rem;text-decoration:none;font-weight:700;background:var(--pri);color:var(--onpri)}
+a.pk{text-decoration:none;color:inherit}.pr h3 a{color:inherit;text-decoration:none}.li a{color:inherit;font-weight:700}
+.pr a.win{text-decoration:none}
+
+[hidden]{display:none!important}
+
+</style>
+<script src="index.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pill" viewBox="0 0 40 20"><rect width="40" height="20" rx="10" style="fill:hsl(var(--h) 70% 45%)"/><path d="M20 0h10a10 10 0 010 20H20z" style="fill:hsl(var(--h) 90% 92%)"/><rect x="4" y="3" width="14" height="3" rx="1.5" fill="#fff" opacity=".5"/></symbol></svg>
+
+<header>
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="index.html"><i></i>xyz</a>
+   <form class="search" id="sf" role="search">
+    <input id="q" type="search" placeholder="Search medicines or categories" aria-label="Search medicines or categories" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug">
+    <ul id="sug" role="listbox" hidden></ul>
+   </form>
+   <div class="tools">
+    <button id="lg" aria-pressed="false">Larger text</button>
+    <button id="th" aria-label="Switch light or dark mode">Light/Dark</button>
+    <a class="packbtn" href="cart.html">My pack (<span id="cnt">0</span>)</a>
+   </div>
+  </div>
+  <nav class="cats" aria-label="Categories"><a href="#shop" data-cat="" aria-current="true">All products</a><a href="#shop" data-cat="USA Premium" aria-current="false">USA Premium</a><a href="#shop" data-cat="UK Premium" aria-current="false">UK Premium</a><a href="#shop" data-cat="General Health" aria-current="false">General Health</a><a href="#shop" data-cat="Pain Relief" aria-current="false">Pain Relief</a><a href="#shop" data-cat="Cardiac Care" aria-current="false">Cardiac Care</a><a href="#shop" data-cat="Mental Health" aria-current="false">Mental Health</a><a href="#shop" data-cat="Sexual Wellness" aria-current="false">Sexual Wellness</a><a href="#shop" data-cat="Skincare" aria-current="false">Skincare</a><a href="#shop" data-cat="Steroids" aria-current="false">Steroids</a><a href="#shop" data-cat="Women’s Health" aria-current="false">Women’s Health</a><a href="#shop" data-cat="Men’s Health" aria-current="false">Men’s Health</a></nav>
+ </div>
+</header>
+
+<main>
+ <div class="wrap">
+  <div class="intro">
+   <h1>Your pharmacy, without the rush.</h1>
+   <p>Find what you need, add it to your pack, and a pharmacist will check it with you.</p>
+  </div>
+  <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Offers and news">
+   <div class="slide on" style="background:linear-gradient(120deg,#2446c9,#5b7bf0);color:#fff" role="group" aria-label="1 of 3"><h2>Care that comes to you</h2><p>Add what you need to your pack. A pharmacist checks it with you.</p><a class="btn" href="#shop" data-cat="" style="background:#fff;color:#14233b">Browse all</a></div>
+   <div class="slide" style="background:linear-gradient(120deg,#f4a93b,#ffd27a);color:#2b1a00" role="group" aria-label="2 of 3"><h2>Pain relief, explained simply</h2><p>Clear labels and plain advice on every product.</p><a class="btn" href="#shop" data-cat="Pain Relief" style="background:#2b1a00;color:#14233b">See pain relief</a></div>
+   <div class="slide" style="background:linear-gradient(120deg,#0f6b6b,#3fb5a8);color:#fff" role="group" aria-label="3 of 3"><h2>Skincare for every day</h2><p>Gentle basics for face and body.</p><a class="btn" href="#shop" data-cat="Skincare" style="background:#fff;color:#14233b">See skincare</a></div>
+   <div class="dots" id="dots"><button aria-label="Show offer 1" aria-current="true"></button><button aria-label="Show offer 2" aria-current="false"></button><button aria-label="Show offer 3" aria-current="false"></button></div>
+  </div>
+ </div>
+
+ <section id="browse">
+  <div class="wrap">
+   <h2>Shop by category</h2>
+   <p class="sub">Press a pocket to pop it open.</p>
+   <div class="sheet">
+   <a class="pk" href="#shop" data-cat=""><div class="pocket"><svg viewBox="0 0 40 20" style="--h:210"><use href="#pill"/></svg></div>All products</a>
+   <a class="pk" href="#shop" data-cat="USA Premium"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:205"><use href="#pill"/></svg></div>USA Premium</a>
+   <a class="pk" href="#shop" data-cat="UK Premium"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:252"><use href="#pill"/></svg></div>UK Premium</a>
+   <a class="pk" href="#shop" data-cat="General Health"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:299"><use href="#pill"/></svg></div>General Health</a>
+   <a class="pk" href="#shop" data-cat="Pain Relief"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:346"><use href="#pill"/></svg></div>Pain Relief</a>
+   <a class="pk" href="#shop" data-cat="Cardiac Care"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:33"><use href="#pill"/></svg></div>Cardiac Care</a>
+   <a class="pk" href="#shop" data-cat="Mental Health"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:80"><use href="#pill"/></svg></div>Mental Health</a>
+   <a class="pk" href="#shop" data-cat="Sexual Wellness"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:127"><use href="#pill"/></svg></div>Sexual Wellness</a>
+   <a class="pk" href="#shop" data-cat="Skincare"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:174"><use href="#pill"/></svg></div>Skincare</a>
+   <a class="pk" href="#shop" data-cat="Steroids"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:221"><use href="#pill"/></svg></div>Steroids</a>
+   <a class="pk" href="#shop" data-cat="Women’s Health"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:268"><use href="#pill"/></svg></div>Women’s Health</a>
+   <a class="pk" href="#shop" data-cat="Men’s Health"><div class="pocket"><svg viewBox="0 0 40 20" style="--h:315"><use href="#pill"/></svg></div>Men’s Health</a>
+   </div>
+  </div>
+ </section>
+
+ <section id="shop">
+  <div class="wrap">
+   <div class="shop">
+    <nav class="side" aria-label="Categories sidebar"><a href="#shop" data-cat="" aria-current="true">All products</a><a href="#shop" data-cat="USA Premium" aria-current="false">USA Premium</a><a href="#shop" data-cat="UK Premium" aria-current="false">UK Premium</a><a href="#shop" data-cat="General Health" aria-current="false">General Health</a><a href="#shop" data-cat="Pain Relief" aria-current="false">Pain Relief</a><a href="#shop" data-cat="Cardiac Care" aria-current="false">Cardiac Care</a><a href="#shop" data-cat="Mental Health" aria-current="false">Mental Health</a><a href="#shop" data-cat="Sexual Wellness" aria-current="false">Sexual Wellness</a><a href="#shop" data-cat="Skincare" aria-current="false">Skincare</a><a href="#shop" data-cat="Steroids" aria-current="false">Steroids</a><a href="#shop" data-cat="Women’s Health" aria-current="false">Women’s Health</a><a href="#shop" data-cat="Men’s Health" aria-current="false">Men’s Health</a></nav>
+    <div>
+     <div class="shopt"><h2 id="st">All products</h2><span id="sc" class="sub" style="margin:0"></span></div>
+     <div class="rx" id="rx" role="note" hidden>Some products here need a valid prescription.</div>
+     <div class="grid" id="grid" aria-live="polite">
+     <article class="pr" data-cat="Pain Relief"><a class="win" href="product.html" aria-label="View Paracetamol tablets 500 mg"><svg viewBox="0 0 40 20" style="--h:346"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Paracetamol tablets 500 mg</a></h3><small>Pain Relief</small><div class="row"><span class="price">$4.50</span><button class="add" aria-label="Add Paracetamol tablets 500 mg to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Pain Relief"><a class="win" href="product.html" aria-label="View Ibuprofen gel"><svg viewBox="0 0 40 20" style="--h:346"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Ibuprofen gel</a></h3><small>Pain Relief</small><div class="row"><span class="price">$7.00</span><button class="add" aria-label="Add Ibuprofen gel to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="General Health"><a class="win" href="product.html" aria-label="View Vitamin D drops"><svg viewBox="0 0 40 20" style="--h:299"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Vitamin D drops</a></h3><small>General Health</small><div class="row"><span class="price">$9.00</span><button class="add" aria-label="Add Vitamin D drops to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="General Health"><a class="win" href="product.html" aria-label="View First-aid kit"><svg viewBox="0 0 40 20" style="--h:299"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">First-aid kit</a></h3><small>General Health</small><div class="row"><span class="price">$15.00</span><button class="add" aria-label="Add First-aid kit to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Cardiac Care"><a class="win" href="product.html" aria-label="View Aspirin low dose"><svg viewBox="0 0 40 20" style="--h:33"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Aspirin low dose</a></h3><small>Cardiac Care</small><div class="row"><span class="price">$6.00</span><button class="add" aria-label="Add Aspirin low dose to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Skincare"><a class="win" href="product.html" aria-label="View Moisturising cream"><svg viewBox="0 0 40 20" style="--h:174"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Moisturising cream</a></h3><small>Skincare</small><div class="row"><span class="price">$8.50</span><button class="add" aria-label="Add Moisturising cream to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Skincare"><a class="win" href="product.html" aria-label="View Sunscreen SPF 50"><svg viewBox="0 0 40 20" style="--h:174"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Sunscreen SPF 50</a></h3><small>Skincare</small><div class="row"><span class="price">$12.00</span><button class="add" aria-label="Add Sunscreen SPF 50 to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Women’s Health"><a class="win" href="product.html" aria-label="View Folic acid"><svg viewBox="0 0 40 20" style="--h:268"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Folic acid</a></h3><small>Women’s Health</small><div class="row"><span class="price">$5.50</span><button class="add" aria-label="Add Folic acid to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Men’s Health"><a class="win" href="product.html" aria-label="View Beard and skin balm"><svg viewBox="0 0 40 20" style="--h:315"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Beard and skin balm</a></h3><small>Men’s Health</small><div class="row"><span class="price">$10.00</span><button class="add" aria-label="Add Beard and skin balm to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Mental Health"><a class="win" href="product.html" aria-label="View Sleep support (prescription)"><svg viewBox="0 0 40 20" style="--h:80"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Sleep support (prescription)</a></h3><small>Mental Health</small><div class="row"><span class="price">$20.00</span><button class="add" aria-label="Add Sleep support (prescription) to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Sexual Wellness"><a class="win" href="product.html" aria-label="View Sample prescription item"><svg viewBox="0 0 40 20" style="--h:127"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Sample prescription item</a></h3><small>Sexual Wellness</small><div class="row"><span class="price">$25.00</span><button class="add" aria-label="Add Sample prescription item to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="Steroids"><a class="win" href="product.html" aria-label="View Sample prescription item"><svg viewBox="0 0 40 20" style="--h:221"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Sample prescription item</a></h3><small>Steroids</small><div class="row"><span class="price">$30.00</span><button class="add" aria-label="Add Sample prescription item to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="USA Premium"><a class="win" href="product.html" aria-label="View Premium vitamin set"><svg viewBox="0 0 40 20" style="--h:205"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Premium vitamin set</a></h3><small>USA Premium</small><div class="row"><span class="price">$32.00</span><button class="add" aria-label="Add Premium vitamin set to pack">Add</button></div></div></article>
+     <article class="pr" data-cat="UK Premium"><a class="win" href="product.html" aria-label="View Premium cold remedy"><svg viewBox="0 0 40 20" style="--h:252"><use href="#pill"/></svg></a><div class="tx"><h3><a href="product.html">Premium cold remedy</a></h3><small>UK Premium</small><div class="row"><span class="price">$16.00</span><button class="add" aria-label="Add Premium cold remedy to pack">Add</button></div></div></article>
+     </div>
+     <div class="state" id="empty" hidden><p>No products found here yet. Try another word or category.</p><a class="btn ghost" href="#shop" data-cat="">Show all products</a></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<!-- <footer>
+ <div class="wrap">
+  <div class="trust">
+   <div><b>[Pharmacist review]</b><br>Replace with your real pharmacist review statement.</div>
+   <div><b>[Returns policy]</b><br>Replace with your real returns policy.</div>
+   <div><b>[Licence and contact]</b><br>Replace with your pharmacy licence number and contact details.</div>
+  </div>
+  <small>xyz is a working name. Products shown are samples.</small>
+ </div>
+</footer> -->
+</body>
+</html>
